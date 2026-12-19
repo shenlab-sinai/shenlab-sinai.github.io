@@ -68,25 +68,63 @@ type Publication = {
   venue: string;
   authors: { name: string; orcid?: string }[];
   doi?: string;
+  etAl?: boolean;
   bibtexKey?: string;
   links?: Links;
 };
 export const publications: Publication[] = [
   {
-    title:
-      "Personalized gene expression prediction in the era of deep learning: a review",
+    title: "Training text shapes DNA dependence in BioReason-style models",
     year: 2026,
-    doi: "10.1093/bib/bbag022",
-    venue: "Briefings in Bioinformatics · 27, bbag022",
-    authors: [{ name: "V. Dubey" }, { name: "L. Shen" }],
+    venue: "Preprint",
+    authors: [{ name: "A. Ramamurthy" }, { name: "L. Shen" }],
+    doi: "10.64898/2026.12.01.770548",
+  },
+  {
+    title:
+      "Deconvolution-derived cell-type expression targets for personal genome sequence-to-expression prediction",
+    year: 2026,
+    venue: "Preprint",
+    authors: [{ name: "S. Sim" }, { name: "L. Shen" }],
+    doi: "10.64898/2026.07.20.739672",
+  },
+  {
+    title:
+      "Cross-Device Adaptation of Mirai for Mammography-Based Breast Cancer Risk Prediction",
+    year: 2026,
+    venue: "Preprint",
+    authors: [{ name: "A. Sistig" }],
+    etAl: true,
+    doi: "10.64898/2026.06.15.26355696",
   },
   {
     title:
       "AlphaGenome Enhances Personal Gene Expression Prediction but Retains Key Limitations",
-    year: 2025,
+    year: 2026,
     venue: "bioRxiv · Preprint",
-    authors: [{ name: "L. Shen" }],
+    authors: [
+      { name: "S. Kashyap" },
+      { name: "A. Ramakrishnan" },
+      { name: "L. Shen" },
+    ],
     doi: "10.1101/2025.08.05.668750",
+  },
+  {
+    title:
+      "Personalized gene expression prediction in the era of deep learning: a review",
+    year: 2026,
+    venue: "Briefings in Bioinformatics · 27, bbag022",
+    authors: [{ name: "V. Dubey" }, { name: "L. Shen" }],
+    doi: "10.1093/bib/bbag022",
+  },
+  {
+    title:
+      "Cell-type aware transcriptome-wide association study of mammographic density phenotypes",
+    year: 2025,
+    venue: "Preprint",
+    authors: [{ name: "A. Sistig" }],
+    etAl: true,
+    doi: "10.1101/2025.11.25.25341027",
   },
   {
     title:
@@ -99,15 +137,170 @@ export const publications: Publication[] = [
   {
     title: "DeepRegFinder: deep learning-based regulatory elements finder",
     year: 2024,
-    venue: "Bioinformatics Advances",
+    venue: "Bioinformatics Advances · 4, vbae007",
     authors: [
-      "A. Ramakrishnan",
-      "G. Wangensteen",
-      "S. Kim",
-      "E. J. Nestler",
-      "L. Shen",
-    ].map((name) => ({ name })),
+      { name: "A. Ramakrishnan" },
+      { name: "G. Wangensteen" },
+      { name: "S. Kim" },
+      { name: "E. J. Nestler" },
+      { name: "L. Shen" },
+    ],
     doi: "10.1093/bioadv/vbae007",
+  },
+  {
+    title:
+      "Siamese Networks with Soft Labels for Unsupervised Lesion Detection and Patch Pretraining on Screening Mammograms",
+    year: 2024,
+    venue: "arXiv · Preprint",
+    authors: [{ name: "K. Van Vorst" }, { name: "L. Shen" }],
+    doi: "10.48550/arXiv.2401.05570",
+  },
+  {
+    title:
+      "Histopathologic brain age estimation via multiple instance learning",
+    year: 2023,
+    venue: "Acta Neuropathologica · 146, 785–802",
+    authors: [{ name: "G. A. Marx" }],
+    etAl: true,
+  },
+  {
+    title:
+      "Comparison of Mammography AI Algorithms with a Clinical Risk Model for 5-year Breast Cancer Risk Prediction: An Observational Study",
+    year: 2023,
+    venue: "Radiology · 307, e222733",
+    authors: [{ name: "V. A. Arasu" }],
+    etAl: true,
+  },
+  {
+    title:
+      "Self-Supervised Deep Learning to Enhance Breast Cancer Detection on Screening Mammography",
+    year: 2022,
+    venue: "arXiv · Preprint",
+    authors: [{ name: "J. D. Miller" }],
+    etAl: true,
+    doi: "10.48550/arXiv.2203.08812",
+  },
+  {
+    title:
+      "Evaluation of Combined Artificial Intelligence and Radiologist Assessment to Interpret Screening Mammograms",
+    year: 2020,
+    venue: "JAMA Network Open · 3, e200265",
+    authors: [{ name: "T. Schaffter" }],
+    etAl: true,
+  },
+  {
+    title:
+      "Deep Learning to Improve Breast Cancer Detection on Screening Mammography",
+    year: 2019,
+    venue: "Scientific Reports · 9, 1–12",
+    authors: [{ name: "L. Shen" }],
+    etAl: true,
+  },
+  {
+    title:
+      "End-to-end Training for Whole Image Breast Cancer Diagnosis using An All Convolutional Design",
+    year: 2017,
+    venue: "NIPS · Long Beach, CA",
+    authors: [{ name: "L. Shen" }],
+  },
+  {
+    title:
+      "Bioinformatic Analysis for Profiling Drug-induced Chromatin Modification Landscapes in Mouse Brain Using ChlP-seq Data",
+    year: 2017,
+    venue: "Bio-protocol · 7, e2123",
+    authors: [
+      { name: "Y.-H. E. Loh" },
+      { name: "J. Feng" },
+      { name: "E. Nestler" },
+      { name: "L. Shen" },
+    ],
+    links: { Paper: "https://pubmed.ncbi.nlm.nih.gov/28516124/" },
+  },
+  {
+    title:
+      "Analysis and Visualization of ChIP-Seq and RNA-Seq Sequence Alignments Using ngs.plot",
+    year: 2016,
+    venue:
+      "Data Mining Techniques for the Life Sciences (eds. O. Carugo & F. Eisenhaber) · Springer, New York, 371–383",
+    authors: [{ name: "Y.-H. E. Loh" }, { name: "L. Shen" }],
+    links: { Paper: "https://pubmed.ncbi.nlm.nih.gov/27115642/" },
+  },
+  {
+    title: "GeneOverlap: Test and visualize gene overlaps",
+    year: 2016,
+    venue: "Bioconductor package",
+    authors: [{ name: "L. Shen" }],
+    links: {
+      Website: "https://bioconductor.org/packages/release/bioc/html/GeneOverlap.html",
+    },
+  },
+  {
+    title: "Automatic genome segmentation with HMM-ANN hybrid models",
+    year: 2015,
+    venue: "NIPS · Montreal, Canada",
+    authors: [{ name: "L. Shen" }],
+  },
+  {
+    title:
+      "β-catenin mediates stress resilience through Dicer1/microRNA regulation",
+    year: 2014,
+    venue: "Nature · 516, 51–55",
+    authors: [{ name: "C. Dias" }],
+    etAl: true,
+  },
+  {
+    title:
+      "Analytical tools and current challenges in the modern era of neuroepigenomics",
+    year: 2014,
+    venue: "Nature Neuroscience · 17, 1476–1490",
+    authors: [{ name: "I. Maze" }],
+    etAl: true,
+    doi: "10.1038/nn.3816",
+  },
+  {
+    title:
+      "Chronic cocaine-regulated epigenomic changes in mouse nucleus accumbens",
+    year: 2014,
+    venue: "Genome Biology · 15, R65",
+    authors: [{ name: "J. Feng" }],
+    etAl: true,
+    doi: "10.1186/gb-2014-15-4-r65",
+  },
+  {
+    title:
+      "ngs.plot: Quick mining and visualization of next-generation sequencing data by integrating genomic databases",
+    year: 2014,
+    venue: "BMC Genomics · 15, 284",
+    authors: [
+      { name: "L. Shen" },
+      { name: "N. Shao" },
+      { name: "X. Liu" },
+      { name: "E. Nestler" },
+    ],
+  },
+  {
+    title:
+      "STAR: an integrated solution to management and visualization of sequencing data",
+    year: 2013,
+    venue: "Bioinformatics · 29, 3204–3210",
+    authors: [{ name: "T. Wang" }],
+    etAl: true,
+  },
+  {
+    title:
+      "diffReps: Detecting Differential Chromatin Modification Sites from ChIP-seq Data with Biological Replicates",
+    year: 2013,
+    venue: "PLoS ONE · 8, e65598",
+    authors: [{ name: "L. Shen" }],
+    etAl: true,
+  },
+  {
+    title:
+      "Dimension Reduction-Based Penalized Logistic Regression for Cancer Classification Using Microarray Data",
+    year: 2005,
+    venue:
+      "IEEE/ACM Transactions on Computational Biology and Bioinformatics · 2, 166–175",
+    authors: [{ name: "L. Shen" }, { name: "E. C. Tan" }],
   },
 ];
 export const software = [

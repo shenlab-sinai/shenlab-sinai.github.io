@@ -239,8 +239,8 @@ const groups = [
               <div class="paper py-6">
                 <h3>{p.title}</h3>
                 <p>
-                  {p.authors.map((a) => a.name).join(", ")} · {p.venue} ·{" "}
-                  {p.year}
+                  {p.authors.map((a) => a.name).join(", ")}
+                  {p.etAl && " et al."} · {p.venue} · {p.year}
                 </p>
                 {Object.entries({
                   ...p.links,
