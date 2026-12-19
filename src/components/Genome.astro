@@ -1,0 +1,95 @@
+<canvas
+  width="1600"
+  height="1280"
+  role="img"
+  aria-label="Conceptual illustration of a DNA helix above three genomic signal tracks"
+></canvas>
+<script>
+  const canvas = document.querySelector("canvas")!;
+  const c = canvas.getContext("2d")!;
+  c.scale(2, 2);
+  const teal = "#009f9c",
+    blue = "#287dbc";
+  function draw() {
+    c.clearRect(0, 0, 800, 640);
+    const ink =
+      document.documentElement.dataset.theme === "dark" ? "#9ce4ff" : "#093968";
+    let seed = 17;
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    function dot(x: number, y: number, r: number, color: string, a: number) {
+      c.fillStyle = color;
+      c.globalAlpha = a;
+      c.beginPath();
+      c.arc(x, y, r, 0, 7);
+      c.fill();
+    }
+    for (let x = 0; x < 800; x += 16)
+      for (let y = 0; y < 640; y += 16) dot(x, y, 0.85, ink, 0.16);
+    c.save();
+    c.translate(386, 214);
+    c.rotate(-0.39);
+    for (let x = -530; x < 540; x += 2.6) {
+      const phase = x / 98 + 0.25;
+      if (Math.round((x + 530) / 2.6) % 5 === 0) {
+        for (let j = -1; j <= 1; j += 0.046)
+          dot(x, 115 * Math.sin(phase) * j, 1.55, j < 0 ? ink : teal, 0.53);
+      }
+      for (const side of [-1, 1]) {
+        for (let i = -12; i <= 12; i++) {
+          const t = phase + i * 0.023;
+          const depth = (1 + side * Math.cos(t)) / 2;
+          const y = side * (116 + i * 1.65) * Math.sin(t);
+          dot(
+            x + i * 0.52,
+            y,
+            0.86 + depth * 0.66,
+            side === 1 ? teal : ink,
+            0.26 + depth * 0.68,
+          );
+          if (random() < 0.13)
+            dot(
+              x + random() * 40 - 20,
+              y + (random() - 0.5) * 150,
+              random() * 1.8,
+              side === 1 ? teal : blue,
+              0.32,
+            );
+        }
+      }
+    }
+    c.restore();
+    c.font = "13px monospace";
+    for (let x = 102, i = 0; x < 800; x += 17, i++) {
+      c.globalAlpha = 0.8;
+      c.fillStyle = i % 3 ? ink : teal;
+      c.fillText("ACTGTCCAGTAC"[i % 12], x, 444);
+    }
+    for (let row = 0; row < 3; row++) {
+      const y = 505 + row * 48;
+      const peaks = Array.from({ length: 16 }, () => [
+        random() * 720 + 90,
+        random() * 15 + 2,
+        random() * 32,
+      ]);
+      c.fillStyle = [teal, ink, blue][row];
+      for (let x = 80; x < 800; x += 1.7) {
+        const h = peaks.reduce(
+          (sum, [p, w, a]) => sum + a * Math.exp(-(((x - p) / w) ** 2)),
+          2,
+        );
+        c.globalAlpha = 0.8;
+        c.fillRect(
+          x,
+          y,
+          1.4,
+          -Math.min(44, h * (0.45 + random() * 0.8) + random() * 3),
+        );
+      }
+    }
+  }
+  draw();
+  new MutationObserver(draw).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+</script>

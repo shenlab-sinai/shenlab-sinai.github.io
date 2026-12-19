@@ -1,0 +1,23 @@
+# Shen Lab
+
+Use Node 22.22 or newer in the Node 22 series with npm. Run `npm ci` and then `npm run dev`. Open the local URL printed by Astro.
+
+Run `npm run check` for Astro and TypeScript diagnostics. Run `npm run build` to generate the static site in dist/ and `npm run preview` to inspect that build.
+
+## Editing content
+
+Edit src/data/lab.ts and rerun checks. The site object controls identity, affiliation, social URL and application email. Leave email empty until applications can be received.
+
+- Append a project to projects with name, category and text. Optionally set status and links using Website, GitHub and Paper keys. Illustrations cycle in list order.
+- Append a publication to publications with title, numeric year, venue and authors (objects with name and optional orcid). Use a bare doi for a DOI link and optional bibtexKey for future imports. Use links for Paper, Preprint, Code and Website URLs. Search appears with the first record.
+- Add a name, role and optional url to members or alumni. For alumni, add `subsequentPosition` when known. Use a role from `roleGroups` and set `surname` for multi-word family names. The PI has a separate entry.
+- Add date (YYYY-MM-DD), category, title and optional url to news. The latest four appear on the homepage.
+- Edit directions for research questions. Use full HTTPS URLs for external resources and omit missing links.
+
+src/pages/[...slug].astro generates seven routes and contains recruitment copy. src/components holds navigation, the canvas illustration and project cards. src/style.css defines theme and layout. public/ contains static assets.
+
+## Publishing
+
+In repository Settings → Pages select GitHub Actions as the source. After review, push to main or run Publish Shen Lab manually. The workflow in .github/workflows/pages.yml verifies and publishes dist/ at https://shenlab-sinai.github.io/.
+
+For a custom domain, verify ownership in GitHub, set the custom domain in Pages settings, point the DNS subdomain CNAME to shenlab-sinai.github.io (use GitHub Pages address records for an apex domain), update site in astro.config.mjs and redeploy. Enable HTTPS once the certificate is ready. Paths assume hosting at the domain root.

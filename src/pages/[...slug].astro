@@ -1,0 +1,342 @@
+---
+import Layout from "../components/Layout.astro";
+import Genome from "../components/Genome.astro";
+import Projects from "../components/Projects.astro";
+import {
+  site,
+  directions,
+  news,
+  publications,
+  pi,
+  memberGroups,
+  bio,
+  software,
+  alumniGroups,
+} from "../data/lab";
+export function getStaticPaths() {
+  return [
+    "Home",
+    "Research",
+    "Projects",
+    "Publications",
+    "People",
+    "News",
+    "Join Us",
+  ].map((page) => ({
+    params: {
+      slug: page === "Home" ? undefined : page.toLowerCase().replace(" ", "-"),
+    },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const home = page === "Home";
+const groups = [
+  { title: "Principal Investigator", people: [pi] },
+  ...memberGroups,
+];
+---
+
+<Layout page={page}>
+  {home ? (
+    <div class="hero">
+      <div class="wrap relative">
+        <Genome />
+        <div class="copy relative">
+          <small class="flex items-center gap-3">
+            <span class="w-8 h-px bg-current"></span>
+            {site.institution}
+          </small>
+          <h1>
+            {site.tagline.split("Genome AI")[0]}
+            <br />
+            <em>Genome AI</em>
+            <br />
+            {site.tagline.split("Genome AI")[1]}
+          </h1>
+          <p>{site.intro}</p>
+          <div class="flex flex-wrap gap-3 mt-8">
+            <a class="btn" href="/research/">
+              Explore Our Research <span>→</span>
+            </a>
+            <a class="btn secondary" href="/projects/">
+              View Our Projects
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="wrap pt-16">
+      <small>{site.name}</small>
+      <h1>{page}</h1>
+    </div>
+  )}
+  {(home || page === "Projects") && (
+    <section class="wrap">
+      {home && (
+        <div class="flex justify-between items-center gap-4 mb-9">
+          <h2>Featured Projects</h2>
+          <a class="link" href="/projects/">
+            All projects →
+          </a>
+        </div>
+      )}
+      <Projects />
+    </section>
+  )}
+  {(home || page === "Research") && (
+    <section class="wrap">
+      <h2>
+        {home ? "Research Vision" : "How does DNA encode genome function?"}
+      </h2>
+      <p class="max-w-2xl mt-5">
+        Led by Professor Li Shen at the {site.institution}, we study how DNA
+        shapes gene regulation and how reliably AI can learn those
+        relationships.
+      </p>
+      <div class="grid md:grid-cols-3 gap-10 mt-10">
+        {directions.map((d, i) => (
+          <div>
+            <small>0{i + 1}</small>
+            <h3>{d.name}</h3>
+            {!home && <strong class="block mb-4">{d.question}</strong>}
+            <p>{d.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+  {page === "People" &&
+    groups.map(({ title, people }) => (
+      <section class="wrap">
+        <h2>{title}</h2>
+        <div
+          class:list={[
+            "grid gap-6 mt-6",
+            people[0] !== pi && "sm:grid-cols-2 lg:grid-cols-3",
+          ]}
+        >
+          {people.length ? (
+            people.map((p) => (
+              <div class="flex gap-6 flex-wrap items-start">
+                {p === pi && (
+                  <img
+                    src="/li-shen.jpg"
+                    width="130"
+                    height="170"
+                    class="rounded-xl"
+                    alt="Li Shen"
+                  />
+                )}
+                <div class="max-w-2xl">
+                  <h3>{p.url ? <a href={p.url}>{p.name} ↗</a> : p.name}</h3>
+                  <p>{p.role}</p>
+                  {p === pi && (
+                    <>
+                      <p class="my-4">{bio}</p>
+                      <a class="link" href={site.scholar}>
+                        Google Scholar ↗
+                      </a>
+                      <a class="link" href={site.lab}>
+                        Mount Sinai lab page ↗
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))
+          ) : (
+            <p class="mt-5">Profiles forthcoming.</p>
+          )}
+        </div>
+      </section>
+    ))}
+  {page === "People" && alumniGroups.length > 0 && (
+    <section class="wrap">
+      <h2>Alumni</h2>
+      <table class="w-full text-left mt-6" aria-label="Alumni">
+        <thead class="max-md:sr-only text-[var(--accent)]">
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Role in Shen Lab</th>
+            <th scope="col">Subsequent Position</th>
+          </tr>
+        </thead>
+        {alumniGroups.map(({ title, people }) => (
+          <tbody>
+            <tr class="bg-[var(--wash)] max-md:block">
+              <th scope="rowgroup" colspan="3" class="text-xl tracking-tight">
+                <span class="block px-4 max-md:py-3">{title}</span>
+              </th>
+            </tr>
+            {people.map((p) => (
+              <tr class="border-t border-[var(--line)] max-md:block max-md:py-5">
+                <th scope="row">
+                  {p.url ? <a href={p.url}>{p.name} ↗</a> : p.name}
+                </th>
+                <td>{p.role}</td>
+                <td>
+                  <small class="block mt-3 md:hidden" aria-hidden="true">
+                    Subsequent Position
+                  </small>
+                  {p.subsequentPosition ?? "—"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </section>
+  )}
+  {page === "Projects" && (
+    <section class="wrap">
+      <h2>Genomics Software</h2>
+      <div class="grid md:grid-cols-3 gap-8 mt-6">
+        {software.map((tool) => (
+          <div>
+            <h3>
+              <a href={tool.url}>{tool.name} ↗</a>
+            </h3>
+            <p>{tool.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+  {page === "Research" && (
+    <section class="wrap">
+      <h2>From sequencing data to gene regulation</h2>
+      <p class="mt-6 max-w-3xl">
+        Since 2009, our lab has analyzed more than 300 terabytes of sequencing
+        data. We now combine population sequencing with measurements of gene
+        expression and regulatory activity to study how genetic differences
+        affect gene regulation. One question guides this work. Can a model
+        predict how expression of the same gene varies among people in the same
+        tissue?
+      </p>
+    </section>
+  )}
+  {page === "Publications" && (
+    <section class="wrap">
+      <div class="flex flex-wrap justify-between gap-4 mb-8">
+        <h2>Selected Publications</h2>
+        <a class="link" href={site.scholar}>
+          Full list on Google Scholar ↗
+        </a>
+      </div>
+      {publications.length ? (
+        <>
+          <input
+            class="border rounded p-3 w-full"
+            type="search"
+            placeholder="Filter by title, author, year or venue"
+            aria-label="Filter publications"
+          />
+          {[...publications]
+            .sort((a, b) => b.year - a.year)
+            .map((p) => (
+              <div class="paper py-6">
+                <h3>{p.title}</h3>
+                <p>
+                  {p.authors.map((a) => a.name).join(", ")} · {p.venue} ·{" "}
+                  {p.year}
+                </p>
+                {Object.entries({
+                  ...p.links,
+                  ...(p.doi ? { DOI: "https://doi.org/" + p.doi } : {}),
+                }).map(([label, url]) => (
+                  <a class="link" href={url}>
+                    {label} ↗
+                  </a>
+                ))}
+              </div>
+            ))}
+          <p id="empty" hidden>
+            No matching publications.
+          </p>
+        </>
+      ) : (
+        <p>Publication records are being prepared.</p>
+      )}
+    </section>
+  )}
+  {(home || page === "News") && (
+    <section class="wrap">
+      {home && <h2 class="mb-6">Latest Research & News</h2>}
+      {news.length ? (
+        [...news]
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, home ? 4 : news.length)
+          .map((n) => (
+            <div class="py-4">
+              <small>
+                {n.date} · {n.category}
+              </small>
+              <h3>{n.url ? <a href={n.url}>{n.title} ↗</a> : n.title}</h3>
+            </div>
+          ))
+      ) : (
+        <p>Lab announcements and research updates will appear here.</p>
+      )}
+    </section>
+  )}
+  {(home || page === "Join Us") && (
+    <div class="join">
+      <section class="wrap">
+        <h2>Help Us Build the Future of Genome AI.</h2>
+        <p>
+          We welcome interest from prospective PhD students, postdoctoral
+          researchers, research engineers, and students exploring machine
+          learning and computational genomics.
+        </p>
+        {home ? (
+          <a class="btn" href="/join-us/">
+            Join Us →
+          </a>
+        ) : (
+          <>
+            <h3>What we look for</h3>
+            <p>
+              Tell us about a problem you’ve tackled in machine learning,
+              software engineering, or genomics and a research question you’d
+              like to pursue here.
+            </p>
+            <h3>Graduate training</h3>
+            <p>
+              Dr. Shen is affiliated with two Mount Sinai training areas,
+              Artificial Intelligence and Emerging Technologies in Medicine
+              (AIET) and Genetics and Genomic Sciences (GGS).
+            </p>
+            <h3>Contact the lab</h3>
+            <p>
+              Office · {site.office} · {site.phone}
+            </p>
+            <p>
+              Prepare a CV, a short description of your research interests, and
+              links to relevant work.{" "}
+              {site.email ? (
+                <a href={"mailto:" + site.email}>
+                  For inquiries, contact {site.email}
+                </a>
+              ) : (
+                "Open positions and submission instructions will be posted here when available."
+              )}
+            </p>
+          </>
+        )}
+      </section>
+    </div>
+  )}
+</Layout>
+<script>
+  document.querySelector("input")?.addEventListener("input", (e) => {
+    const query = (e.target as HTMLInputElement).value.toLowerCase().trim();
+    document
+      .querySelectorAll<HTMLElement>(".paper")
+      .forEach((p) => (p.hidden = !p.innerText.toLowerCase().includes(query)));
+    document.getElementById("empty")!.hidden = !!document.querySelector(
+      ".paper:not([hidden])",
+    );
+  });
+</script>
