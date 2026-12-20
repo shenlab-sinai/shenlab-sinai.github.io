@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="626" height="120" viewBox="0 0 626 120" role="img" aria-labelledby="title">
+  <title id="title">OmniGenome</title>
+  <defs>
+    <path id="n" d="M0 0v-40h9v5c8-10 28-8 28 11V0H27v-22c0-14-17-13-17 1V0Z"/>
+    <path id="m" d="M0 0v-40h9v5c5-8 18-8 23 0 10-12 30-8 30 10V0H52v-23c0-13-16-12-16 1V0H26v-23c0-13-16-12-16 1V0Z"/>
+    <path id="e" fill-rule="evenodd" d="M40-17H10c1 10 15 13 21 4l8 4C30 9 0 3 0-20c0-28 43-29 40 3ZM10-24h20c-1-12-18-12-20 0Z"/>
+  </defs>
+  <!-- The open ring frames two strands passing through parallel lanes. -->
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#091c46" stroke-width="11" d="M19 36a47 47 0 0 1 82 0"/>
+    <path stroke="#009e99" stroke-width="11" d="M19 84a47 47 0 0 0 82 0"/>
+    <path stroke="#66ced0" stroke-width="4" d="M29 49v22m9-29v36m9-30v24m26-24v24m9-30v36m9-29v22"/>
+    <path stroke="#009e99" stroke-width="8" d="M8 53h9c9 0 11 25 21 25S70 42 82 42s12 25 21 25h9"/>
+    <path stroke="#091c46" stroke-width="8" d="M8 67h9c9 0 11-25 21-25s32 36 44 36 12-25 21-25h9"/>
+  </g>
+  <g transform="translate(132 86)" fill="#091c46">
+    <ellipse cx="27" cy="-27" rx="22" ry="23" fill="none" stroke="#091c46" stroke-width="10"/>
+    <use href="#m" x="60"/>
+    <use href="#n" x="129"/>
+    <path d="M173 0v-40h10V0Z"/>
+    <circle cx="178" cy="-51" r="5.6"/>
+  </g>
+  <g transform="translate(321 86)" fill="#008c89">
+    <path d="M51-41l-9 5C33-53 10-48 10-27S36-2 42-21H27v-9h26C56 11 0 12 0-27c0-31 38-39 51-14Z"/>
+    <use href="#e" x="57"/>
+    <use href="#n" x="103"/>
+    <circle cx="165" cy="-20" r="16" fill="none" stroke="#008c89" stroke-width="9.5"/>
+    <use href="#m" x="191"/>
+    <use href="#e" x="258"/>
+  </g>
+</svg>

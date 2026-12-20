@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="112" viewBox="0 0 450 112" role="img" aria-labelledby="title">
+  <title id="title">ATLAS</title>
+  <defs>
+    <pattern id="cells" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="8.6" height="8.6" rx="1.2" fill="white"/>
+    </pattern>
+    <mask id="grid"><rect width="100" height="100" fill="url(#cells)"/></mask>
+  </defs>
+  <!-- Local attention spans three adjacent blocks. Columns 3 and 7 are global. -->
+  <g transform="translate(10 7)" mask="url(#grid)">
+    <rect width="100" height="100" fill="#e5eaf0"/>
+    <path fill="#53b7e7" d="M0 0H40V20H60V40H80V60H100V100H60V80H40V60H20V40H0Z"/>
+    <path fill="#8bce65" d="M20 0h10v100H20zM60 0h10v100H60z"/>
+  </g>
+  <g fill="#081b43" transform="translate(131 24)">
+    <path id="a" fill-rule="evenodd" d="M0 64 25 0H41L66 64H51L46 50H20L15 64ZM24 38H42L33 13Z"/>
+    <path d="M60 0H114V13H94V64H80V13H60Z"/>
+    <path d="M124 0H138V51H168V64H124Z"/>
+    <use href="#a" x="173"/>
+    <path d="M295 9C284 -2 261 -5 250 6C240 16 244 31 257 36L275 42C287 46 278 56 265 52Q257 51 250 44L241 54C254 68 279 69 291 58C302 47 297 33 283 28L265 22C253 18 264 7 278 13L286 19Z"/>
+  </g>
+</svg>

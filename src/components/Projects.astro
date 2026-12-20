@@ -1,58 +1,71 @@
 ---
+import { Image } from "astro:assets";
 import { projects } from "../data/lab";
 ---
 
 <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
   {projects.map((p, i) => (
     <article>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 300 154"
-        class="w-full"
-        style={`background:${["#082644", "#123944", "#142752", "#07434c"][i % 4]}`}
-      >
-        {Array.from({ length: 40 }, (_, j) =>
-          i % 4 === 0 ? (
-            <path
-              d={`M-10 ${45 + j * 2} Q65 ${-50 + j * 6} 150 77 T310 ${40 + j * 2}`}
-              fill="none"
-              stroke="#53ede0"
-              opacity=".7"
-            />
-          ) : i % 4 === 1 ? (
-            <g transform={`translate(${j * 8} 0)`}>
-              {Array.from({ length: 20 }, (_, k) => (
-                <rect
-                  y={8 * k}
-                  width="6"
-                  height="6"
-                  fill="#7effdf"
-                  opacity={
-                    Math.abs(j - k - 10) < 2
-                      ? 1
-                      : (j * k) % 13 === 0
-                        ? 0.5
-                        : 0.08
-                  }
-                />
-              ))}
-            </g>
-          ) : i % 4 === 2 ? (
-            <path
-              d={`M${j * 9 - 50} 140 l90 -46 -64 -32 92 -46`}
-              stroke={j % 4 ? "#699bff" : "#6ef5ff"}
-              fill="none"
-            />
-          ) : (
-            <path
-              d={`M0 ${j * 4} C120 ${j * 4} 180 ${154 - j * 4} 300 ${154 - j * 4}`}
-              stroke="#72eee2"
-              fill="none"
-              opacity=".65"
-            />
-          ),
-        )}
-      </svg>
+      {p.logo ? (
+        <div class="flex aspect-[300/154] items-center bg-white px-3 border-b border-[var(--line)]">
+          <Image
+            src={p.logo}
+            alt=""
+            width={900}
+            quality={95}
+            class="w-full h-auto"
+          />
+        </div>
+      ) : (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 300 154"
+          class="w-full"
+          style={`background:${["#082644", "#123944", "#142752", "#07434c"][i % 4]}`}
+        >
+          {Array.from({ length: 40 }, (_, j) =>
+            i % 4 === 0 ? (
+              <path
+                d={`M-10 ${45 + j * 2} Q65 ${-50 + j * 6} 150 77 T310 ${40 + j * 2}`}
+                fill="none"
+                stroke="#53ede0"
+                opacity=".7"
+              />
+            ) : i % 4 === 1 ? (
+              <g transform={`translate(${j * 8} 0)`}>
+                {Array.from({ length: 20 }, (_, k) => (
+                  <rect
+                    y={8 * k}
+                    width="6"
+                    height="6"
+                    fill="#7effdf"
+                    opacity={
+                      Math.abs(j - k - 10) < 2
+                        ? 1
+                        : (j * k) % 13 === 0
+                          ? 0.5
+                          : 0.08
+                    }
+                  />
+                ))}
+              </g>
+            ) : i % 4 === 2 ? (
+              <path
+                d={`M${j * 9 - 50} 140 l90 -46 -64 -32 92 -46`}
+                stroke={j % 4 ? "#699bff" : "#6ef5ff"}
+                fill="none"
+              />
+            ) : (
+              <path
+                d={`M0 ${j * 4} C120 ${j * 4} 180 ${154 - j * 4} 300 ${154 - j * 4}`}
+                stroke="#72eee2"
+                fill="none"
+                opacity=".65"
+              />
+            ),
+          )}
+        </svg>
+      )}
       <div class="p-6">
         <small>
           {p.category}

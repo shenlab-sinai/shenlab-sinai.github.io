@@ -1,3 +1,7 @@
+import atlasLogo from "../assets/atlas.svg";
+import genomeForgeLogo from "../assets/genomeforge-logo-v1.png";
+import omniGenomeLogo from "../assets/omnigenome.svg";
+
 export const site = {
   name: "Shen Lab",
   tagline: "Building Genome AI at Scale.",
@@ -11,28 +15,53 @@ export const site = {
   intro:
     "We develop foundation models, efficient machine learning algorithms, and computational infrastructure to decode the functional complexity of the human genome.",
 };
+export const researchGoal =
+  "Our long-term goal is personalized gene expression prediction. Can a person’s DNA tell us whether a particular gene will be more or less active in a given tissue than it is in other people?";
+
 export const directions = [
   {
     name: "Genome Foundation Models",
     question: "How does a sequence change affect gene regulation?",
+    detail: "OmniGenome takes a stretch of DNA as input and predicts genomic signals along it. To study a variant, we can compare predictions for two sequences that differ at a single base. Where does the signal change, and which nearby or distant genes might be affected?",
     text: "We develop sequence-to-function models that can generalize across genomic regions and help interpret genetic variation.",
+  },
+  {
+    name: "Genomic Language Modeling",
+    question: "What can a model learn from DNA sequence alone?",
+    detail: "Two DNA sequences can contain the same regulatory motifs in different arrangements. Varying the distance between motifs gives us a way to ask whether a language model recognizes their arrangement. Measurements of regulatory activity provide an independent check on what those patterns mean.",
+    text: "We study whether genomic language models learn how the spacing and arrangement of regulatory motifs affect gene activity.",
   },
   {
     name: "Efficient AI Systems",
     question:
       "How can models connect regulatory elements across millions of bases?",
+    detail: "Doubling the length of a sequence quadruples the number of pairwise comparisons in full attention. ATLAS keeps local windows and gives selected regulatory regions a wider reach. The key test is whether this saves memory and training time while preserving predictions that depend on distant DNA.",
     text: "We design sparse attention algorithms and data systems to make long sequences practical to process and learn from.",
+  },
+  {
+    name: "Genome Reasoners",
+    question: "Which evidence supports a proposed effect of a genetic variant?",
+    detail: "A variant may fall inside an active enhancer, yet the identity of its target gene can remain uncertain. A genome reasoner should distinguish evidence that the enhancer is active from evidence linking it to a specific gene. We want each step of that explanation to point back to an annotation or a model prediction.",
+    text: "We develop genome reasoners that combine genomic annotations with predictions from specialized models to explain how a variant might alter gene regulation.",
   },
   {
     name: "Trustworthy Genome AI",
     question: "When does a model actually use DNA evidence?",
+    detail: "A model can give a correct answer because the wording of a question reveals a clue. In our BioReason work, we ask how answers change when the DNA evidence changes but the wording stays fixed. A complementary test keeps the sequence fixed and removes clues from the text.",
     text: "We investigate shortcut learning and test whether predictions generalize when sequence evidence or contextual clues change.",
+  },
+  {
+    name: "Personalized Expression Prediction",
+    question: "Can we predict individual differences in gene expression?",
+    detail: "A model can predict which genes are active in liver tissue and still miss differences between two people. For each gene in a given tissue, we compare predictions with measured expression across donors. This tests whether the model captures individual variation beyond the expression pattern shared by that tissue.",
+    text: "We evaluate predictions one gene and tissue at a time, comparing predicted and measured expression across people who carry different genetic variants.",
   },
 ];
 export type Links = Partial<
   Record<"Website" | "GitHub" | "Paper" | "DOI" | "Preprint" | "Code", string>
 >;
 type Project = {
+  logo?: ImageMetadata;
   name: string;
   category: string;
   text: string;
@@ -42,16 +71,19 @@ type Project = {
 export const projects: Project[] = [
   {
     name: "OmniGenome",
+    logo: omniGenomeLogo,
     category: "Foundation models",
     text: "Open foundation models for genome sequence-to-function prediction and variant interpretation at megabase scale.",
   },
   {
     name: "ATLAS",
+    logo: atlasLogo,
     category: "Efficient AI",
     text: "Biologically informed sparse attention for efficient, long-context genome modeling.",
   },
   {
     name: "GenomeForge",
+    logo: genomeForgeLogo,
     category: "Data infrastructure",
     text: "Scalable data infrastructure for constructing high-quality, multimodal genomic training datasets.",
   },
@@ -72,6 +104,29 @@ type Publication = {
   bibtexKey?: string;
   links?: Links;
 };
+const mammographyPaper = {
+  title:
+    "Deep Learning to Improve Breast Cancer Detection on Screening Mammography",
+  year: 2019,
+  venue: "Scientific Reports · 9, 1–12",
+  authors: [{ name: "L. Shen" }],
+  etAl: true,
+  doi: "10.1038/s41598-019-48995-4",
+} satisfies Publication;
+
+export const imagingProject = {
+  category: "Medical Imaging & Deep Learning",
+  name: "Breast Cancer Detection on Screening Mammograms",
+  text: "Can a model learn to detect breast cancer when only some mammograms have detailed lesion annotations? We trained a neural network to recognize lesions in small image patches, then trained it on whole mammograms using only the cancer status of each image.",
+  paper: mammographyPaper,
+  github: site.github + "/end2end-all-conv",
+  topDownloads: "https://www.nature.com/collections/ceabbdbhhe",
+  impact: { citations: 1552, stars: 393, asOf: "December 2026" },
+};
+
+const geneOverlapUrl =
+  "https://bioconductor.org/packages/release/bioc/html/GeneOverlap.html";
+
 export const publications: Publication[] = [
   {
     title: "Training text shapes DNA dependence in BioReason-style models",
@@ -188,14 +243,7 @@ export const publications: Publication[] = [
     authors: [{ name: "T. Schaffter" }],
     etAl: true,
   },
-  {
-    title:
-      "Deep Learning to Improve Breast Cancer Detection on Screening Mammography",
-    year: 2019,
-    venue: "Scientific Reports · 9, 1–12",
-    authors: [{ name: "L. Shen" }],
-    etAl: true,
-  },
+  mammographyPaper,
   {
     title:
       "End-to-end Training for Whole Image Breast Cancer Diagnosis using An All Convolutional Design",
@@ -230,9 +278,7 @@ export const publications: Publication[] = [
     year: 2016,
     venue: "Bioconductor package",
     authors: [{ name: "L. Shen" }],
-    links: {
-      Website: "https://bioconductor.org/packages/release/bioc/html/GeneOverlap.html",
-    },
+    links: { Website: geneOverlapUrl },
   },
   {
     title: "Automatic genome segmentation with HMM-ANN hybrid models",
@@ -305,14 +351,22 @@ export const publications: Publication[] = [
 ];
 export const software = [
   {
+    name: "GeneOverlap",
+    text: "Visualize overlap between gene lists and test whether they share more genes than expected by chance.",
+    url: geneOverlapUrl,
+    impact: { citations: 297, asOf: "December 2026" },
+  },
+  {
     name: "ngs.plot",
     text: "Visualize sequencing read coverage across genomic features.",
     url: site.github + "/ngsplot",
+    impact: { citations: 950, asOf: "December 2026" },
   },
   {
     name: "diffReps",
     text: "Compare ChIP-seq signals across conditions using biological replicates.",
     url: site.github + "/diffreps",
+    impact: { citations: 470, asOf: "December 2026" },
   },
   {
     name: "NGS-Data-Charmer",
