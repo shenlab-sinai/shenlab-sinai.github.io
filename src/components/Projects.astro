@@ -10,7 +10,7 @@ import { projects } from "../data/lab";
         <div class="flex aspect-[300/154] items-center bg-white px-3 border-b border-[var(--line)]">
           <Image
             src={p.logo}
-            alt=""
+            alt={p.imageAlt ?? ""}
             width={900}
             quality={95}
             class="w-full h-auto"

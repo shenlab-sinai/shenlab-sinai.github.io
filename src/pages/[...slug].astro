@@ -122,9 +122,9 @@ const groups = [
               <div class="flex gap-6 flex-wrap items-start">
                 {p === pi && (
                   <img
-                    src="/li-shen.jpg"
+                    src="/li-shen-portrait.webp"
                     width="130"
-                    height="170"
+                    height="162"
                     class="rounded-xl"
                     alt="Li Shen"
                   />
@@ -134,6 +134,7 @@ const groups = [
                   <p>{p.role}</p>
                   {p === pi && (
                     <>
+                      <p class="italic">{pi.focus}</p>
                       <p class="my-4">{bio}</p>
                       <a class="link" href={site.scholar}>
                         Google Scholar ↗
@@ -346,9 +347,17 @@ const groups = [
           .map((n) => (
             <div class="py-4">
               <small>
-                {n.date} · {n.category}
+                <time datetime={n.date}>
+                  {new Date(n.date).toLocaleDateString("en-US", {
+                    month: "long",
+                    day: n.date.length === 10 ? "numeric" : undefined,
+                    year: "numeric",
+                    timeZone: "UTC",
+                  })}
+                </time> · {n.category}
               </small>
               <h3>{n.url ? <a href={n.url}>{n.title} ↗</a> : n.title}</h3>
+              {n.summary && <p class="max-w-3xl">{n.summary}</p>}
             </div>
           ))
       ) : (
@@ -362,8 +371,9 @@ const groups = [
         <h2>Help Us Build the Future of Genome AI.</h2>
         <p>
           We welcome interest from prospective PhD students, postdoctoral
-          researchers, research engineers, and students exploring machine
-          learning and computational genomics.
+          researchers, and research interns. We also welcome students from
+          high school through graduate school who are exploring machine learning
+          and computational genomics.
         </p>
         {home ? (
           <a class="btn" href="/join-us/">
@@ -373,9 +383,10 @@ const groups = [
           <>
             <h3>What we look for</h3>
             <p>
-              Tell us about a problem you’ve tackled in machine learning,
-              software engineering, or genomics and a research question you’d
-              like to pursue here.
+              We’re looking for people who are excited about research at the
+              intersection of machine learning, AI, and genomics. We value
+              independent thinkers who ask their own questions, challenge
+              assumptions, and enjoy figuring out how to test their ideas.
             </p>
             <h3>Graduate training</h3>
             <p>
@@ -385,19 +396,26 @@ const groups = [
             </p>
             <h3>Contact the lab</h3>
             <p>
-              Office · {site.office} · {site.phone}
+              Email is the best way to reach us. If you’re interested in joining
+              the lab, please include your CV, a brief description of your
+              research interests, and links to relevant work.
             </p>
-            <p>
-              Prepare a CV, a short description of your research interests, and
-              links to relevant work.{" "}
-              {site.email ? (
-                <a href={"mailto:" + site.email}>
-                  For inquiries, contact {site.email}
-                </a>
-              ) : (
-                "Open positions and submission instructions will be posted here when available."
-              )}
-            </p>
+            <button
+              type="button"
+              id="reveal-email"
+              hidden
+              data-contact={btoa(site.email.user + "@" + site.email.domain)}
+              class="rounded-lg bg-white px-5 py-3 font-bold text-slate-900"
+            >
+              Show email address
+            </button>
+            <noscript>
+              {site.email.user} [at] {site.email.domain.replaceAll(".", " [dot] ")}
+            </noscript>
+            <address class="mt-8 not-italic">
+              {site.office}<br />
+              {site.address}
+            </address>
           </>
         )}
       </section>
@@ -405,6 +423,20 @@ const groups = [
   )}
 </Layout>
 <script>
+  const reveal = document.querySelector<HTMLButtonElement>("#reveal-email");
+  if (reveal) {
+    reveal.hidden = false;
+    reveal.addEventListener("click", () => {
+      const address = atob(reveal.dataset.contact!);
+      const link = document.createElement("a");
+      link.href = "mailto:" + address;
+      link.textContent = address;
+      link.className = "inline-block font-bold underline underline-offset-4";
+      reveal.replaceWith(link);
+      link.focus();
+    });
+  }
+
   document.querySelector("input")?.addEventListener("input", (e) => {
     const query = (e.target as HTMLInputElement).value.toLowerCase().trim();
     document

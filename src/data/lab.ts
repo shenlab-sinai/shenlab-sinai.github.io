@@ -1,4 +1,5 @@
 import atlasLogo from "../assets/atlas.svg";
+import bioReasonFigure from "../assets/bioreason.png";
 import genomeForgeLogo from "../assets/genomeforge-logo-v1.png";
 import omniGenomeLogo from "../assets/omnigenome.svg";
 
@@ -7,11 +8,11 @@ export const site = {
   tagline: "Building Genome AI at Scale.",
   institution: "Icahn School of Medicine at Mount Sinai",
   github: "https://github.com/shenlab-sinai",
-  email: "li.shen@mssm.edu",
+  email: { user: "li.shen", domain: "mssm.edu" },
   lab: "https://labs.neuroscience.mssm.edu/project/shen-lab/",
   scholar: "https://scholar.google.com/citations?hl=en&user=3QhdnTYAAAAJ",
-  office: "Icahn 10-20D",
-  phone: "212-659-8622",
+  office: "Icahn Medical Building, Room 10-20D",
+  address: "1425 Madison Ave, New York, NY 10029",
   intro:
     "We develop foundation models, efficient machine learning algorithms, and computational infrastructure to decode the functional complexity of the human genome.",
 };
@@ -62,6 +63,7 @@ export type Links = Partial<
 >;
 type Project = {
   logo?: ImageMetadata;
+  imageAlt?: string;
   name: string;
   category: string;
   text: string;
@@ -89,6 +91,8 @@ export const projects: Project[] = [
   },
   {
     name: "BioReason DNA Dependence",
+    logo: bioReasonFigure,
+    imageAlt: "Gene names predict KEGG answers. DNA contributes to ClinVar predictions on unseen genes. More reliable training hints reduce DNA reliance. Answers follow supplied reasoning traces.",
     category: "Model evaluation",
     text: "Do genome reasoning models rely on DNA sequences, and does their reasoning reflect biological evidence?",
     links: { GitHub: site.github + "/bioreason-dna-dependence" },
@@ -377,10 +381,11 @@ export const software = [
 export const bio =
   "Li Shen joined Mount Sinai in 2009. He holds appointments in Neuroscience and Artificial Intelligence and Human Health. He earned his bachelor’s degree at Fudan University and his PhD in computer science at Nanyang Technological University, then completed postdoctoral training at UC San Diego.";
 type Person = { name: string; role: string; url?: string };
-export const pi: Person = {
+export const pi: Person & { focus: string } = {
   name: "Li Shen, PhD",
   url: "https://profiles.mountsinai.org/li-shen",
-  role: "Professor of Bioinformatics",
+  role: "Professor and Principal Investigator",
+  focus: "Genome AI and Machine Learning",
 };
 export const members: Member[] = [
   { name: "Andrea Cardiel", role: "Master’s student" },
@@ -557,8 +562,26 @@ export const news: {
   date: string;
   category: string;
   title: string;
+  summary?: string;
   url?: string;
 }[] = [
+  {
+    date: "2026-12",
+    category: "Award",
+    title: "Qingqing Wen receives tuition support for the Future Academic Clinician-Educators program",
+    summary:
+      "Mount Sinai’s Institute for Medical Education selected Qingqing Wen as one of two tuition award recipients among the 22 Mount Sinai residents and clinical fellows accepted into the program. The three-day program at Boston Children’s Hospital, affiliated with the Harvard Macy Institute, focused on teaching and scholarship in medical education.",
+  },
+  {
+    date: "2026-12",
+    category: "PhD defense",
+    title: "Congratulations to Qingqing Wen on successfully defending her PhD dissertation!",
+  },
+  {
+    date: "2026-06",
+    category: "PhD defense",
+    title: "Congratulations to Adriana Sistig on successfully defending her PhD dissertation!",
+  },
   {
     date: "2026-01-07",
     category: "Review",
