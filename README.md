@@ -14,7 +14,7 @@ Edit src/data/lab.ts and rerun checks. The site object controls identity, affili
 - Add date (YYYY-MM or YYYY-MM-DD), category, title and optional url to news. The latest four appear on the homepage.
 - Edit directions for research questions. Use full HTTPS URLs for external resources and omit missing links.
 
-src/pages/[...slug].astro generates seven routes and contains recruitment copy. src/components holds navigation, the canvas illustration and project cards. src/style.css defines theme and layout. public/ contains static assets.
+src/pages/[...slug].astro generates seven routes and contains recruitment copy. src/components holds navigation, the homepage neural network illustration and project cards. src/style.css defines theme and layout. public/ contains static assets.
 
 ## Publishing
 

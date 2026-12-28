@@ -67,6 +67,7 @@ button {
   display: none;
 }
 .hero {
+  isolation: isolate;
   background:
     radial-gradient(ellipse at 80% 42%, #04c9c21c, transparent 48%), var(--wash);
   overflow: hidden;
@@ -75,14 +76,23 @@ button {
   padding: clamp(64px, 6vw, 110px) 0;
   width: 49%;
 }
-canvas {
+.genome-network {
   position: absolute;
-  width: 65%;
-  left: 46%;
+  width: 54%;
+  height: auto;
+  left: 50%;
+  mix-blend-mode: multiply;
   top: 50%;
   transform: translateY(-50%);
-  mask-image: linear-gradient(90deg, transparent, black 19%);
+  mask-image:
+    linear-gradient(90deg, transparent, black 10%, black 98%, transparent),
+    linear-gradient(transparent, black 6%, black 96%, transparent);
+  mask-composite: intersect;
   animation: float 10s ease-in-out infinite alternate;
+}
+[data-theme="dark"] .genome-network {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
 }
 @keyframes float {
   to {
@@ -233,19 +243,12 @@ main {
     display: flex;
     flex-direction: column-reverse;
   }
-  canvas {
+  .genome-network {
     position: static;
     transform: none;
-    width: min(110%, 580px);
+    width: min(100%, 580px);
     margin: 4% auto 0;
     animation: drift 9s ease-in-out infinite alternate;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      black 13%,
-      black 85%,
-      transparent
-    );
   }
   @keyframes drift {
     to {
