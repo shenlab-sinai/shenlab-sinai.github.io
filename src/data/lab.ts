@@ -17,45 +17,38 @@ export const site = {
     "We develop foundation models, efficient machine learning algorithms, and computational infrastructure to decode the functional complexity of the human genome.",
 };
 export const researchGoal =
-  "Our long-term goal is personalized gene expression prediction. Can a person’s DNA tell us whether a particular gene will be more or less active in a given tissue than it is in other people?";
+  `Led by Professor Li Shen at the ${site.institution}, we develop AI methods to understand genome function and the consequences of genetic variation.`;
 
 export const directions = [
   {
     name: "Genome Foundation Models",
-    question: "How does a sequence change affect gene regulation?",
-    detail: "OmniGenome takes a stretch of DNA as input and predicts genomic signals along it. To study a variant, we can compare predictions for two sequences that differ at a single base. Where does the signal change, and which nearby or distant genes might be affected?",
-    text: "We develop sequence-to-function models that can generalize across genomic regions and help interpret genetic variation.",
+    question: "How can we make megabase-scale genome modeling more accessible?",
+    detail: "We build sequence-to-function models such as OmniGenome from the ground up. We design them to predict genomic activity across millions of DNA bases while reducing the computing power and memory needed for training and inference. We will open-source our models for researchers in academia and industry and share what we learn about designing, training, and optimizing them.",
+    text: "We aim to make megabase-scale sequence-to-function models widely accessible by reducing their computational and memory requirements and releasing them as open source.",
+  },
+  {
+    name: "Agentic Data Infrastructure for Omics",
+    question: "How can AI agents prepare omics data autonomously while keeping every step auditable?",
+    detail: "We aim to build infrastructure where AI agents can organize raw omics data, check sample metadata, run quality controls, and assemble training datasets. Each data product would include a record of the source files, software versions, processing parameters, and decisions the agents made. Researchers could then trace a training example back to its source and reproduce the dataset.",
+    text: "We aim to build infrastructure that lets AI agents autonomously turn raw omics data into machine learning–ready data products. Researchers should be able to audit every decision and reproduce each result.",
   },
   {
     name: "Genomic Language Modeling",
-    question: "What can a model learn from DNA sequence alone?",
-    detail: "Two DNA sequences can contain the same regulatory motifs in different arrangements. Varying the distance between motifs gives us a way to ask whether a language model recognizes their arrangement. Measurements of regulatory activity provide an independent check on what those patterns mean.",
-    text: "We study whether genomic language models learn how the spacing and arrangement of regulatory motifs affect gene activity.",
-  },
-  {
-    name: "Efficient AI Systems",
-    question:
-      "How can models connect regulatory elements across millions of bases?",
-    detail: "Doubling the length of a sequence quadruples the number of pairwise comparisons in full attention. ATLAS keeps local windows and gives selected regulatory regions a wider reach. The key test is whether this saves memory and training time while preserving predictions that depend on distant DNA.",
-    text: "We design sparse attention algorithms and data systems to make long sequences practical to process and learn from.",
-  },
-  {
-    name: "Genome Reasoners",
-    question: "Which evidence supports a proposed effect of a genetic variant?",
-    detail: "A variant may fall inside an active enhancer, yet the identity of its target gene can remain uncertain. A genome reasoner should distinguish evidence that the enhancer is active from evidence linking it to a specific gene. We want each step of that explanation to point back to an annotation or a model prediction.",
-    text: "We develop genome reasoners that combine genomic annotations with predictions from specialized models to explain how a variant might alter gene regulation.",
-  },
-  {
-    name: "Trustworthy Genome AI",
-    question: "When does a model actually use DNA evidence?",
-    detail: "A model can give a correct answer because the wording of a question reveals a clue. In our BioReason work, we ask how answers change when the DNA evidence changes but the wording stays fixed. A complementary test keeps the sequence fixed and removes clues from the text.",
-    text: "We investigate shortcut learning and test whether predictions generalize when sequence evidence or contextual clues change.",
+    question: "What can genome sequences alone teach us about gene regulation?",
+    detail: "Many sequenced genomes lack matched measurements of gene expression or chromatin accessibility. Self-supervised learning lets us train genomic language models on these sequences using the DNA itself as the training signal. Our goal goes beyond identifying regulatory elements. For example, once a model recognizes an enhancer, can it predict whether a single DNA change will strengthen or weaken that enhancer’s activity and how this will affect expression of its target gene?",
+    text: "We use self-supervised learning to train genomic language models on large collections of DNA sequences without requiring matched molecular phenotypes. Our goal is to identify regulatory elements and understand how genetic variants alter their function.",
   },
   {
     name: "Personalized Expression Prediction",
-    question: "Can we predict individual differences in gene expression?",
-    detail: "A model can predict which genes are active in liver tissue and still miss differences between two people. For each gene in a given tissue, we compare predictions with measured expression across donors. This tests whether the model captures individual variation beyond the expression pattern shared by that tissue.",
-    text: "We evaluate predictions one gene and tissue at a time, comparing predicted and measured expression across people who carry different genetic variants.",
+    question: "How accurately can DNA sequence predict differences in gene expression across individuals?",
+    detail: "A model can predict which genes are active in the liver and still miss differences between people. To test how well genome foundation models and genomic language models capture individual variation, we compare predicted and measured expression across donors for the same gene in the same tissue. We also aim to predict how DNA sequence differences relate to variation in other molecular phenotypes, such as chromatin accessibility.",
+    text: "We aim to use genome foundation models and genomic language models to predict how gene expression and other molecular phenotypes vary among individuals based on differences in their DNA sequences.",
+  },
+  {
+    name: "Genome Reasoners",
+    question: "How can we tell whether a genome reasoner’s conclusions follow from the evidence?",
+    detail: "A variant may alter enhancer activity, but that finding alone does not establish pathogenicity. We aim to build reasoners that combine genomic annotations, published findings, and model predictions, calling genomics tools when additional analysis is needed. Each reasoning trace should link claims to sources and tool outputs so researchers can audit the evidence and identify gaps. To guard against data leakage and shortcut learning, we will screen inputs for information that reveals the answer and test whether predictions respond to changes in biological evidence or to incidental clues in the text.",
+    text: "We aim to develop genome reasoners that automatically integrate evidence from multiple sources and use genomics tools as needed to assess the functional consequences and pathogenicity of genetic variants. Our goal is to produce auditable reasoning traces grounded in evidence and prevent data leakage and shortcut learning.",
   },
 ];
 export type Links = Partial<
@@ -87,7 +80,7 @@ export const projects: Project[] = [
     name: "GenomeForge",
     logo: genomeForgeLogo,
     category: "Data infrastructure",
-    text: "Scalable data infrastructure for constructing high-quality, multimodal genomic training datasets.",
+    text: "GenomeForge uses AI agents to autonomously transform raw omics data into multimodal training datasets at scale. Researchers can audit how each dataset was built and reproduce it from the source data.",
   },
   {
     name: "BioReason DNA Dependence",
@@ -354,6 +347,11 @@ export const publications: Publication[] = [
   },
 ];
 export const software = [
+  {
+    name: "DeepRegFinder",
+    text: "Use deep learning to identify regulatory elements in the genome.",
+    url: site.github + "/DeepRegFinder",
+  },
   {
     name: "GeneOverlap",
     text: "Visualize overlap between gene lists and test whether they share more genes than expected by chance.",

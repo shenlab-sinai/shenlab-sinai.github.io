@@ -90,13 +90,8 @@ const groups = [
   {home && (
     <section class="wrap">
       <h2>Research Vision</h2>
-      <p class="max-w-2xl mt-5">
-        Led by Professor Li Shen at the {site.institution}, we study how DNA
-        shapes gene regulation and how reliably AI can learn those
-        relationships.
-      </p>
-      <p class="max-w-2xl mt-4">{researchGoal}</p>
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-10">
+      <p class="max-w-2xl mt-5">{researchGoal}</p>
+      <div class="grid md:grid-cols-2 gap-10 mt-10 md:[&>div:last-child:nth-child(odd)]:col-span-2">
         {directions.map((d, i) => (
           <div>
             <small>0{i + 1}</small>
@@ -122,9 +117,9 @@ const groups = [
               <div class="flex gap-6 flex-wrap items-start">
                 {p === pi && (
                   <img
-                    src="/li-shen-portrait.webp"
+                    src="/li-shen.jpg"
                     width="130"
-                    height="162"
+                    height="170"
                     class="rounded-xl"
                     alt="Li Shen"
                   />
@@ -138,9 +133,6 @@ const groups = [
                       <p class="my-4">{bio}</p>
                       <a class="link" href={site.scholar}>
                         Google Scholar ↗
-                      </a>
-                      <a class="link" href={site.lab}>
-                        Mount Sinai lab page ↗
                       </a>
                     </>
                   )}
@@ -193,7 +185,7 @@ const groups = [
   {page === "Projects" && (
     <section class="wrap">
       <h2>Genomics Software</h2>
-      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-8 mt-6">
+      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-8 mt-6">
         {software.map((tool) => (
           <div>
             <h3>
@@ -264,12 +256,13 @@ const groups = [
   {page === "Research" && (
     <>
       <section class="wrap">
-        <h2>From sequencing data to gene regulation</h2>
+        <h2>From Computational Genomics to Genome AI</h2>
         <p class="mt-6 max-w-3xl">
-          Since 2009, our lab has analyzed more than 300 terabytes of sequencing
-          data. We now combine population sequencing with measurements of gene
-          expression and regulatory activity to study how genetic differences
-          affect gene regulation.
+          Our lab has a long history of analyzing omics data at scale. Since
+          2009, we have analyzed more than 500 terabytes of sequencing data.
+          Dr. Shen has decades of experience developing machine learning
+          applications for biomedical problems. We now use AI to understand
+          the functional complexity of the human genome.
         </p>
       </section>
       {directions.map((d, i) => (

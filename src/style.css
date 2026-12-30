@@ -7,14 +7,16 @@
   --line: #dde7eb;
   --wash: #f3f9fb;
 }
-[data-theme="dark"] {
-  --bg: #071529;
-  --ink: #effaff;
-  --muted: #b8cddb;
-  --accent: #54dfce;
-  --line: #203950;
-  --wash: #0b2034;
-  color-scheme: dark;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #071529;
+    --ink: #effaff;
+    --muted: #b8cddb;
+    --accent: #54dfce;
+    --line: #203950;
+    --wash: #0b2034;
+    color-scheme: dark;
+  }
 }
 body {
   background: var(--bg);
@@ -90,9 +92,11 @@ button {
   mask-composite: intersect;
   animation: float 10s ease-in-out infinite alternate;
 }
-[data-theme="dark"] .genome-network {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
+@media (prefers-color-scheme: dark) {
+  .genome-network {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+  }
 }
 @keyframes float {
   to {
