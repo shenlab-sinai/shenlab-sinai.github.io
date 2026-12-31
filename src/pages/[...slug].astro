@@ -7,7 +7,7 @@ import {
   directions,
   researchGoal,
   news,
-  publications,
+  publicationGroups,
   pi,
   memberGroups,
   bio,
@@ -294,33 +294,37 @@ const groups = [
           Full list on Google Scholar ↗
         </a>
       </div>
-      {publications.length ? (
+      {publicationGroups.length ? (
         <>
           <input
             class="border rounded p-3 w-full"
             type="search"
             placeholder="Filter by title, author, year or venue"
+            id="publication-search"
             aria-label="Filter publications"
           />
-          {[...publications]
-            .sort((a, b) => b.year - a.year)
-            .map((p) => (
-              <div class="paper py-6">
-                <h3>{p.title}</h3>
-                <p>
-                  {p.authors.map((a) => a.name).join(", ")}
-                  {p.etAl && " et al."} · {p.venue} · {p.year}
-                </p>
-                {Object.entries({
-                  ...p.links,
-                  ...(p.doi ? { DOI: "https://doi.org/" + p.doi } : {}),
-                }).map(([label, url]) => (
-                  <a class="link" href={url}>
-                    {label} ↗
-                  </a>
-                ))}
-              </div>
-            ))}
+          {publicationGroups.map(({ category, papers }) => (
+            <div class="publication-group mt-12">
+              <h3 class="text-[var(--accent)]">{category}</h3>
+              {papers.map((p) => (
+                <div class="paper py-6">
+                  <h4 class="font-bold text-xl leading-snug mb-2">{p.title}</h4>
+                  <p>
+                    {p.authors.map((a) => a.name).join(", ")}
+                    {p.etAl && " et al."} · {p.venue} · {p.year}
+                  </p>
+                  {Object.entries({
+                    ...p.links,
+                    ...(p.doi ? { DOI: "https://doi.org/" + p.doi } : {}),
+                  }).map(([label, url]) => (
+                    <a class="link" href={url}>
+                      {label} ↗
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          ))}
           <p id="empty" hidden>
             No matching publications.
           </p>
@@ -430,13 +434,22 @@ const groups = [
     });
   }
 
-  document.querySelector("input")?.addEventListener("input", (e) => {
-    const query = (e.target as HTMLInputElement).value.toLowerCase().trim();
-    document
-      .querySelectorAll<HTMLElement>(".paper")
-      .forEach((p) => (p.hidden = !p.innerText.toLowerCase().includes(query)));
-    document.getElementById("empty")!.hidden = !!document.querySelector(
-      ".paper:not([hidden])",
-    );
-  });
+  const search = document.querySelector<HTMLInputElement>("#publication-search");
+  if (search) {
+    const groups = document.querySelectorAll<HTMLElement>(".publication-group");
+    const empty = document.getElementById("empty")!;
+    function filterPublications(query: string) {
+      let matches = 0;
+      groups.forEach((group) => {
+        const before = matches;
+        group.querySelectorAll<HTMLElement>(".paper").forEach((paper) => {
+          paper.hidden = !paper.textContent.toLowerCase().includes(query);
+          if (!paper.hidden) matches++;
+        });
+        group.hidden = matches === before;
+      });
+      empty.hidden = matches > 0;
+    }
+    search.addEventListener("input", () => filterPublications(search.value.trim().toLowerCase()));
+  }
 </script>

@@ -9,7 +9,7 @@ Run `npm run check` for Astro and TypeScript diagnostics. Run `npm run build` to
 Edit src/data/lab.ts and rerun checks. The site object controls identity, affiliation, social URL and application email. Set email.user and email.domain separately. The Join Us page reveals the email link on request to discourage basic scraping.
 
 - Append a project to projects with name, category and text. Optionally set status and links using Website, GitHub and Paper keys. Illustrations cycle in list order.
-- Append a publication to publications with title, numeric year, venue and authors (objects with name and optional orcid). Use a bare doi for a DOI link and optional bibtexKey for future imports. Use links for Paper, Preprint, Code and Website URLs. Use `etAl: true` for abbreviated author lists. Within each year, keep records newest first.
+- Assign each publication one `category` from `Genome AI` or `Bioinformatics & Biomedical Machine Learning`. Add it to `publications` with title, numeric year, venue and authors (objects with name and optional orcid). Use a bare doi for a DOI link and optional bibtexKey for future imports. Use links for Paper, Preprint, Code and Website URLs. Use `etAl: true` for abbreviated author lists. Within each year, keep records newest first.
 - Add a name, role and optional url to members or alumni. For alumni, add `subsequentPosition` when known. Use a role from `roleGroups` and set `surname` for multi-word family names. The PI has a separate entry.
 - Add date (YYYY-MM or YYYY-MM-DD), category, title and optional url to news. The latest four appear on the homepage.
 - Edit directions for research questions. Use full HTTPS URLs for external resources and omit missing links.

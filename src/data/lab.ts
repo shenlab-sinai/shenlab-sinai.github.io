@@ -91,7 +91,13 @@ export const projects: Project[] = [
     links: { GitHub: site.github + "/bioreason-dna-dependence" },
   },
 ];
+const publicationCategories = [
+  "Genome AI",
+  "Bioinformatics & Biomedical Machine Learning",
+] as const;
+
 type Publication = {
+  category: (typeof publicationCategories)[number];
   title: string;
   year: number;
   venue: string;
@@ -102,6 +108,7 @@ type Publication = {
   links?: Links;
 };
 const mammographyPaper = {
+  category: "Bioinformatics & Biomedical Machine Learning",
   title:
     "Deep Learning to Improve Breast Cancer Detection on Screening Mammography",
   year: 2019,
@@ -126,6 +133,7 @@ const geneOverlapUrl =
 
 export const publications: Publication[] = [
   {
+    category: "Genome AI",
     title: "Training text shapes DNA dependence in BioReason-style models",
     year: 2026,
     venue: "Preprint",
@@ -133,6 +141,7 @@ export const publications: Publication[] = [
     doi: "10.64898/2026.12.01.770548",
   },
   {
+    category: "Genome AI",
     title:
       "Deconvolution-derived cell-type expression targets for personal genome sequence-to-expression prediction",
     year: 2026,
@@ -141,6 +150,17 @@ export const publications: Publication[] = [
     doi: "10.64898/2026.07.20.739672",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Characterization of the 3D Structure of Chromatin in D1 and D2 Medium Spiny Neurons of the Nucleus Accumbens",
+    year: 2026,
+    venue: "Journal of Neuroscience · 46, e0972262026",
+    authors: [{ name: "M. Estill" }],
+    etAl: true,
+    doi: "10.1523/JNEUROSCI.0972-26.2026",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Cross-Device Adaptation of Mirai for Mammography-Based Breast Cancer Risk Prediction",
     year: 2026,
@@ -150,6 +170,7 @@ export const publications: Publication[] = [
     doi: "10.64898/2026.06.15.26355696",
   },
   {
+    category: "Genome AI",
     title:
       "AlphaGenome Enhances Personal Gene Expression Prediction but Retains Key Limitations",
     year: 2026,
@@ -162,6 +183,7 @@ export const publications: Publication[] = [
     doi: "10.1101/2025.08.05.668750",
   },
   {
+    category: "Genome AI",
     title:
       "Personalized gene expression prediction in the era of deep learning: a review",
     year: 2026,
@@ -170,6 +192,7 @@ export const publications: Publication[] = [
     doi: "10.1093/bib/bbag022",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Cell-type aware transcriptome-wide association study of mammographic density phenotypes",
     year: 2025,
@@ -179,6 +202,17 @@ export const publications: Publication[] = [
     doi: "10.1101/2025.11.25.25341027",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Glioblastoma shift from bulk to infiltrative growth is guided by plexin-B2-mediated microglia alignment in invasive niches",
+    year: 2025,
+    venue: "Nature Cancer · 6, 1505–1523",
+    authors: [{ name: "S. Kang" }],
+    etAl: true,
+    doi: "10.1038/s43018-025-00985-4",
+  },
+  {
+    category: "Genome AI",
     title:
       "Predicting 3D Chromatin Interactions Using Transformer-Enhanced Deep Learning Models",
     year: 2025,
@@ -187,6 +221,27 @@ export const publications: Publication[] = [
     doi: "10.1101/2025.04.10.647995",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Bidirectional histone monoaminylation dynamics regulate neural rhythmicity",
+    year: 2025,
+    venue: "Nature · 637, 974–982",
+    authors: [{ name: "Q. Zheng" }],
+    etAl: true,
+    doi: "10.1038/s41586-024-08371-3",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Circulating myeloid-derived MMP8 in stress susceptibility and depression",
+    year: 2024,
+    venue: "Nature · 626, 1108–1115",
+    authors: [{ name: "F. Cathomas" }],
+    etAl: true,
+    doi: "10.1038/s41586-023-07015-2",
+  },
+  {
+    category: "Genome AI",
     title: "DeepRegFinder: deep learning-based regulatory elements finder",
     year: 2024,
     venue: "Bioinformatics Advances · 4, vbae007",
@@ -200,6 +255,7 @@ export const publications: Publication[] = [
     doi: "10.1093/bioadv/vbae007",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Siamese Networks with Soft Labels for Unsupervised Lesion Detection and Patch Pretraining on Screening Mammograms",
     year: 2024,
@@ -208,6 +264,7 @@ export const publications: Publication[] = [
     doi: "10.48550/arXiv.2401.05570",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Histopathologic brain age estimation via multiple instance learning",
     year: 2023,
@@ -216,6 +273,7 @@ export const publications: Publication[] = [
     etAl: true,
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Comparison of Mammography AI Algorithms with a Clinical Risk Model for 5-year Breast Cancer Risk Prediction: An Observational Study",
     year: 2023,
@@ -224,6 +282,7 @@ export const publications: Publication[] = [
     etAl: true,
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Self-Supervised Deep Learning to Enhance Breast Cancer Detection on Screening Mammography",
     year: 2022,
@@ -233,6 +292,27 @@ export const publications: Publication[] = [
     doi: "10.48550/arXiv.2203.08812",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Integration of evidence across human and model organism studies: A meeting report",
+    year: 2021,
+    venue: "Genes, Brain and Behavior · 20, e12738",
+    authors: [{ name: "R. H. C. Palmer" }],
+    etAl: true,
+    doi: "10.1111/gbb.12738",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Dopaminylation of histone H3 in ventral tegmental area regulates cocaine seeking",
+    year: 2020,
+    venue: "Science · 368, 197–201",
+    authors: [{ name: "A. E. Lepack" }],
+    etAl: true,
+    doi: "10.1126/science.abb3533",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Evaluation of Combined Artificial Intelligence and Radiologist Assessment to Interpret Screening Mammograms",
     year: 2020,
@@ -242,6 +322,7 @@ export const publications: Publication[] = [
   },
   mammographyPaper,
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "End-to-end Training for Whole Image Breast Cancer Diagnosis using An All Convolutional Design",
     year: 2017,
@@ -249,6 +330,47 @@ export const publications: Publication[] = [
     authors: [{ name: "L. Shen" }],
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Sex-specific transcriptional signatures in human depression",
+    year: 2017,
+    venue: "Nature Medicine · 23, 1102–1111",
+    authors: [{ name: "B. Labonté" }],
+    etAl: true,
+    doi: "10.1038/nm.4386",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "The methyltransferase SETDB1 regulates a large neuron-specific topological chromatin domain",
+    year: 2017,
+    venue: "Nature Genetics · 49, 1239–1250",
+    authors: [{ name: "Y. Jiang" }],
+    etAl: true,
+    doi: "10.1038/ng.3906",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Early life stress confers lifelong stress susceptibility in mice via ventral tegmental area OTX2",
+    year: 2017,
+    venue: "Science · 356, 1185–1188",
+    authors: [{ name: "C. J. Peña" }],
+    etAl: true,
+    doi: "10.1126/science.aan4491",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "ENL links histone acetylation to oncogenic gene expression in acute myeloid leukaemia",
+    year: 2017,
+    venue: "Nature · 543, 265–269",
+    authors: [{ name: "L. Wan" }],
+    etAl: true,
+    doi: "10.1038/nature21687",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Bioinformatic Analysis for Profiling Drug-induced Chromatin Modification Landscapes in Mouse Brain Using ChlP-seq Data",
     year: 2017,
@@ -262,6 +384,7 @@ export const publications: Publication[] = [
     links: { Paper: "https://pubmed.ncbi.nlm.nih.gov/28516124/" },
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Analysis and Visualization of ChIP-Seq and RNA-Seq Sequence Alignments Using ngs.plot",
     year: 2016,
@@ -271,6 +394,7 @@ export const publications: Publication[] = [
     links: { Paper: "https://pubmed.ncbi.nlm.nih.gov/27115642/" },
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title: "GeneOverlap: Test and visualize gene overlaps",
     year: 2016,
     venue: "Bioconductor package",
@@ -278,12 +402,34 @@ export const publications: Publication[] = [
     links: { Website: geneOverlapUrl },
   },
   {
+    category: "Genome AI",
     title: "Automatic genome segmentation with HMM-ANN hybrid models",
     year: 2015,
     venue: "NIPS · Montreal, Canada",
     authors: [{ name: "L. Shen" }],
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "ACF chromatin-remodeling complex mediates stress-induced depressive-like behavior",
+    year: 2015,
+    venue: "Nature Medicine · 21, 1146–1153",
+    authors: [{ name: "H. Sun" }],
+    etAl: true,
+    doi: "10.1038/nm.3939",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
+    title:
+      "Integrative analysis of 111 reference human epigenomes",
+    year: 2015,
+    venue: "Nature · 518, 317–330",
+    authors: [{ name: "Roadmap Epigenomics Consortium" }],
+    etAl: true,
+    doi: "10.1038/nature14248",
+  },
+  {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "β-catenin mediates stress resilience through Dicer1/microRNA regulation",
     year: 2014,
@@ -292,6 +438,7 @@ export const publications: Publication[] = [
     etAl: true,
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Analytical tools and current challenges in the modern era of neuroepigenomics",
     year: 2014,
@@ -301,6 +448,7 @@ export const publications: Publication[] = [
     doi: "10.1038/nn.3816",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Chronic cocaine-regulated epigenomic changes in mouse nucleus accumbens",
     year: 2014,
@@ -310,6 +458,7 @@ export const publications: Publication[] = [
     doi: "10.1186/gb-2014-15-4-r65",
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "ngs.plot: Quick mining and visualization of next-generation sequencing data by integrating genomic databases",
     year: 2014,
@@ -322,6 +471,7 @@ export const publications: Publication[] = [
     ],
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "STAR: an integrated solution to management and visualization of sequencing data",
     year: 2013,
@@ -330,6 +480,7 @@ export const publications: Publication[] = [
     etAl: true,
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "diffReps: Detecting Differential Chromatin Modification Sites from ChIP-seq Data with Biological Replicates",
     year: 2013,
@@ -338,6 +489,7 @@ export const publications: Publication[] = [
     etAl: true,
   },
   {
+    category: "Bioinformatics & Biomedical Machine Learning",
     title:
       "Dimension Reduction-Based Penalized Logistic Regression for Cancer Classification Using Microarray Data",
     year: 2005,
@@ -346,6 +498,15 @@ export const publications: Publication[] = [
     authors: [{ name: "L. Shen" }, { name: "E. C. Tan" }],
   },
 ];
+export const publicationGroups = publicationCategories
+  .map((category) => ({
+    category,
+    papers: publications
+      .filter((paper) => paper.category === category)
+      .sort((a, b) => b.year - a.year),
+  }))
+  .filter(({ papers }) => papers.length > 0);
+
 export const software = [
   {
     name: "DeepRegFinder",
