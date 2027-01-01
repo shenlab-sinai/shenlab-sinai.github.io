@@ -97,6 +97,7 @@ const publicationCategories = [
 ] as const;
 
 type Publication = {
+  schemaType?: "Chapter" | "SoftwareSourceCode";
   category: (typeof publicationCategories)[number];
   title: string;
   year: number;
@@ -388,6 +389,7 @@ export const publications: Publication[] = [
     title:
       "Analysis and Visualization of ChIP-Seq and RNA-Seq Sequence Alignments Using ngs.plot",
     year: 2016,
+    schemaType: "Chapter",
     venue:
       "Data Mining Techniques for the Life Sciences (eds. O. Carugo & F. Eisenhaber) · Springer, New York, 371–383",
     authors: [{ name: "Y.-H. E. Loh" }, { name: "L. Shen" }],
@@ -397,6 +399,7 @@ export const publications: Publication[] = [
     category: "Bioinformatics & Biomedical Machine Learning",
     title: "GeneOverlap: Test and visualize gene overlaps",
     year: 2016,
+    schemaType: "SoftwareSourceCode",
     venue: "Bioconductor package",
     authors: [{ name: "L. Shen" }],
     links: { Website: geneOverlapUrl },

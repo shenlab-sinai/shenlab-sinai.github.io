@@ -18,6 +18,12 @@ src/pages/[...slug].astro generates seven routes and contains recruitment copy. 
 
 ## Publishing
 
-In repository Settings → Pages select GitHub Actions as the source. After review, push to main or run Publish Shen Lab manually. The workflow in .github/workflows/pages.yml verifies and publishes dist/ at https://shenlab-sinai.github.io/.
+In repository Settings → Pages select GitHub Actions as the source. After review, push to main or run Publish Shen Lab manually. The workflow in .github/workflows/pages.yml verifies and publishes dist/ at https://shenlab.ai/.
 
 For a custom domain, verify ownership in GitHub, set the custom domain in Pages settings, point the DNS subdomain CNAME to shenlab-sinai.github.io (use GitHub Pages address records for an apex domain), update site in astro.config.mjs and redeploy. Enable HTTPS once the certificate is ready. Paths assume hosting at the domain root.
+
+## Search visibility
+
+The production origin in `astro.config.mjs` controls canonical URLs, social links, structured data and crawler files. Edit `src/data/pages.ts` to change page titles, descriptions, routes and navigation. All listed routes appear in the generated sitemap. Publications default to ScholarlyArticle. Set schemaType for a Chapter or SoftwareSourceCode record.
+
+After building, run `node scripts/check-seo.mjs`. After deployment, confirm https://shenlab.ai/robots.txt and https://shenlab.ai/sitemap.xml are live. Verify the shenlab.ai Domain property in Google Search Console using the DNS TXT record Google supplies. Submit the sitemap URL and inspect the homepage. Monitor indexing, queries and clicks in Search Console.

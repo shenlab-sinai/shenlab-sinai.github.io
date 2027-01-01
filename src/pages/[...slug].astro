@@ -15,23 +15,15 @@ import {
   imagingProject,
   alumniGroups,
 } from "../data/lab";
+import { pages } from "../data/pages";
 export function getStaticPaths() {
-  return [
-    "Home",
-    "Research",
-    "Projects",
-    "Publications",
-    "People",
-    "News",
-    "Join Us",
-  ].map((page) => ({
-    params: {
-      slug: page === "Home" ? undefined : page.toLowerCase().replace(" ", "-"),
-    },
-    props: { page },
+  return pages.map((metadata) => ({
+    params: { slug: metadata.path.slice(1, -1) || undefined },
+    props: { metadata },
   }));
 }
-const { page } = Astro.props;
+const { metadata } = Astro.props;
+const page = metadata.name;
 const home = page === "Home";
 const groups = [
   { title: "Principal Investigator", people: [pi] },
@@ -39,7 +31,7 @@ const groups = [
 ];
 ---
 
-<Layout page={page}>
+<Layout metadata={metadata}>
   {home ? (
     <div class="hero">
       <div class="wrap relative">
